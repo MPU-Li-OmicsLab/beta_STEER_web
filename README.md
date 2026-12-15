@@ -6,7 +6,7 @@
 
 The calculator reconstructs a patient's clinical and treatment state at a selected reassessment time and generates support-aware, physiologically constrained policy recommendations. It incorporates behavioural support, physiological safety, out-of-distribution (OOD) detection, and model uncertainty to determine whether a recommendation can be provided.
 
-**Web application:** https://lynn209.github.io/betaSTEER_web/
+**Web application:** https://mpu-li-omicslab.github.io/beta_STEER_web/
 
 ## 1. What Can β-STEER Do?
 
@@ -27,7 +27,7 @@ The calculator reconstructs a patient's clinical and treatment state at a select
 
 Visit:
 
-https://lynn209.github.io/betaSTEER_web/
+https://mpu-li-omicslab.github.io/beta_STEER_web/
 
 No software installation or account registration is required.
 
@@ -58,7 +58,7 @@ Optional fields can remain unknown when information is unavailable.
 
 Download the CSV template from the web application:
 
-[Download Timeline CSV Template](https://lynn209.github.io/betaSTEER_web/data/betaSTEER_timeline_template.csv)
+[Download Timeline CSV Template](https://github.com/MPU-Li-OmicsLab/beta_STEER_web/data/betaSTEER_timeline_template.csv)
 
 The CSV must contain exactly three columns:
 
