@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>β-STEER Input Guide</title><link rel="stylesheet" href="assets/styles.css"></head>
+<body>
+<header class="topbar"><div class="container nav"><a class="brand" href="index.html"><span class="brand-mark">β</span><span>β-STEER</span></a><nav class="nav-links"><a class="keep" href="index.html#calculator">Calculator</a><a href="data/betaSTEER_timeline_template.csv" download>CSV template</a><span class="local-pill">Local processing</span></nav></div></header>
+<main class="guide"><div class="container"><article>
+<div class="section-kicker">Input guide</div><h1>Preparing a β-STEER assessment</h1>
+<p>The calculator reconstructs one frozen decision-state vector at a selected landmark. It uses only information at or before that time.</p>
+<h2>1. Decision time</h2><p>Choose one of the frozen decision landmarks: 24, 48, 72, 96, 120, 144 or 168 hours after antibiotic start (<code>t0</code>).</p>
+<h2>2. Current treatment state</h2><p>Enter the antibacterial regimen that is active at the selected decision time. Drug names should be generic names. A multi-drug regimen is represented as a pipe-separated signature such as <code>piperacillin_tazobactam|vancomycin</code>. The browser normalizes spaces and hyphens, but an unseen signature is intentionally mapped to the frozen model's <code>&lt;UNK&gt;</code> category.</p>
+<p>The modified ASI fields describe the current β-lactam spectrum burden. If one β-lactam is active, the minimum and maximum can be the same value.</p>
+<h2>3. Timeline CSV</h2><p>The CSV must have exactly these three column names:</p>
+<pre>time_from_t0_hours,measurement,value</pre>
+<p>Use one row per measurement. Times are relative to antibiotic start and can be fractional. Future rows are ignored. The last available value at or before the decision time is used for each variable. The browser also reconstructs whether a variable was measured since the previous 24-hour node and the time since its last measurement.</p>
+<table><thead><tr><th>Column</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>time_from_t0_hours</code></td><td>Measurement time relative to t0</td><td>47</td></tr><tr><td><code>measurement</code></td><td>Clinical measurement name</td><td>Mean arterial pressure</td></tr><tr><td><code>value</code></td><td>Numeric value in the study's harmonized units</td><td>74</td></tr></tbody></table>
+<h2>4. Dynamic measurements accepted</h2>
+<p>The frozen state contains 61 dynamic domains. Common examples include heart rate, systolic and diastolic blood pressure, mean arterial pressure, respiratory rate, SpO₂, temperature, FiO₂, PaO₂, P/F ratio, S/F ratio, pH, lactate, creatinine, BUN, electrolytes, blood counts, bilirubin, CRP, coagulation tests, SOFA/SOFA2, GCS, urine output, ventilation, RRT and vasoactive support.</p>
+<p>Download the template for the exact publication-facing names recognized by the browser.</p>
+<p><a class="btn btn-secondary" href="data/betaSTEER_timeline_template.csv" download>Download CSV template</a></p>
+<h2>5. Missing information</h2><p>Do not invent unavailable values. Numeric missingness is explicitly represented by the frozen preprocessing model. Optional baseline/comorbidity fields can remain unknown. At least one model-eligible dynamic measurement must be available before the selected decision time.</p>
+<h2>6. Frozen structural-availability profile</h2><p>The recovered full-development critic was trained from the MIMIC-IV development representation. The browser therefore uses the structural-availability profile frozen in that preprocessing bundle. A timeline variable that was structurally unavailable in this profile is not injected into the model even if it is present in the uploaded CSV; the page reports this in the state audit.</p>
+<h2>7. Output interpretation</h2>
+<p>The primary modes are:</p>
+<ul><li><strong>Single action · confident:</strong> one robust action remains.</li><li><strong>Single action · review required:</strong> one robust action remains but carries an operational rollback advisory.</li><li><strong>Set-valued assist:</strong> two or more robust actions remain; the display highlights the highest robust policy probability but does not force a single action.</li><li><strong>Abstain:</strong> no action survives the applicable safe-set, OOD, support and uncertainty filters.</li></ul>
+<p>Rollback risk is advisory only and does not enter the hard physiologic safety gate. The hard Reduce gate is based on the SOFA24 worsening risk-difference upper bound relative to Maintain, with the frozen non-inferiority margin of 0.030.</p>
+<h2>8. Browser uncertainty note</h2><p>The deterministic neural policy, support masks, safety ensemble and Mahalanobis OOD calculation are direct translations of the frozen runtime. The 64-draw dropout calculation uses a reproducible browser pseudo-random stream rather than PyTorch CUDA's random-number stream. Values close to an uncertainty threshold should therefore be treated as review-required rather than as evidence of bitwise deployment parity.</p>
+<h2>9. Research-use limitation</h2><p>β-STEER is an observational research model. Pairwise safety contrasts are not causal treatment effects, and this calculator must not be used as autonomous clinical decision support.</p>
+</article></div></main>
+<footer class="footer"><div class="container footer-row"><span>β-STEER input guide</span><div class="footer-links"><a href="index.html">Back to calculator</a></div></div></footer>
+</body></html>

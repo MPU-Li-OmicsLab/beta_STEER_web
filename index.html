@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="β-STEER browser-based research calculator for safety-constrained sequential β-lactam treatment policy assessment." />
+  <title>β-STEER | Sequential β-lactam Treatment Policy Calculator</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#top"><span class="brand-mark">β</span><span>β-STEER</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="keep" href="#calculator">Calculator</a>
+      <a href="data/betaSTEER_timeline_template.csv" download>CSV template</a>
+      <a href="input-guide.html">Input guide</a>
+      <span class="local-pill">Local processing</span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Safety-constrained sequential β-lactam policy</span>
+    <h1>β-STEER</h1>
+    <p class="subhead">Patient-level policy calculator</p>
+    <p class="lead">Enter the current treatment state and a recent ICU measurement timeline to obtain a support-aware, physiologically constrained recommendation set for the selected reassessment time.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#calculator">Start assessment</a>
+      <a class="btn btn-secondary" href="data/betaSTEER_timeline_template.csv" download>Download CSV template</a>
+    </div>
+    <div class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      Calculation runs in this browser. Do not enter direct patient identifiers.
+    </div>
+  </div>
+</section>
+
+<section class="what">
+  <div class="container">
+    <div class="section-kicker">What you need</div>
+    <h2 class="section-title">Three inputs, one local assessment</h2>
+    <p class="section-copy">The frozen model uses current treatment context, as-of ICU state measurements and uncertainty checks. Missing clinical measurements can remain missing; the model preserves missingness explicitly.</p>
+    <div class="steps">
+      <article class="step-card"><div class="step-num">1</div><h3>Current patient information</h3><p>Decision time, demographics, baseline context and current antibacterial regimen.</p></article>
+      <article class="step-card"><div class="step-num">2</div><h3>Recent ICU timeline</h3><p>Upload longitudinal measurements available at or before the selected decision time.</p></article>
+      <article class="step-card"><div class="step-num">3</div><h3>Policy assist output</h3><p>Receive a robust action, a set-valued assist, or abstention with safety and support diagnostics.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="assessment">
+  <div class="container">
+    <div class="assessment-head">
+      <div class="section-kicker">Patient assessment</div>
+      <h2 class="section-title">Enter patient data</h2>
+      <p class="section-copy">Use values available at the selected reassessment time. The page does not transmit the entered data.</p>
+    </div>
+
+    <div class="assessment-grid">
+      <div>
+        <section class="panel">
+          <div class="panel-head"><span class="small">1 · Current patient information</span><h3>Clinical and treatment context</h3><p>Fields marked optional can remain unknown; missingness is part of the frozen state representation.</p></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field"><label for="decision_hour">Decision time after antibiotic start</label><select id="decision_hour"><option value="">Select</option></select></div>
+              <div class="field"><label for="sex_raw">Sex</label><select id="sex_raw"><option value="">Select</option><option>Female</option><option>Male</option></select></div>
+              <div class="field"><label for="age_years">Age</label><div class="inline-unit"><input id="age_years" type="number" min="18" max="110" step="1" placeholder="e.g., 65"><span>years</span></div></div>
+              <div class="field"><label for="weight_kg">Weight <span class="optional">optional</span></label><div class="inline-unit"><input id="weight_kg" type="number" min="20" max="300" step="0.1" placeholder="e.g., 70"><span>kg</span></div></div>
+              <div class="field full"><label for="current_beta_lactam_identity">Current β-lactam identity</label><input id="current_beta_lactam_identity" list="beta-list" placeholder="e.g., piperacillin_tazobactam"><datalist id="beta-list"></datalist><div class="hint">For multiple β-lactams, use the frozen pipe-separated identity when available.</div></div>
+              <div class="field full"><label for="current_regimen_signature">Current antibacterial regimen</label><input id="current_regimen_signature" list="regimen-list" placeholder="e.g., piperacillin_tazobactam|vancomycin"><datalist id="regimen-list"></datalist><div class="hint">Use generic drug names separated by |. The browser normalizes common spacing and hyphens.</div></div>
+              <div class="field"><label for="current_beta_lactam_masi_min">β-lactam modified ASI</label><input id="current_beta_lactam_masi_min" type="number" step="0.01" placeholder="e.g., 8"></div>
+              <div class="field"><label for="current_beta_lactam_masi_max">β-lactam modified ASI max <span class="optional">optional</span></label><input id="current_beta_lactam_masi_max" type="number" step="0.01" placeholder="same as left if one β-lactam"></div>
+              <div class="field"><label for="current_n_drugs">Active antibacterials</label><input id="current_n_drugs" type="number" min="0" step="1" placeholder="e.g., 2"></div>
+              <div class="field"><label for="current_n_beta_lactams">Active β-lactams</label><input id="current_n_beta_lactams" type="number" min="0" step="1" placeholder="e.g., 1"></div>
+              <div class="field"><label for="current_is_anti_mrsa">Anti-MRSA coverage</label><select id="current_is_anti_mrsa"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+              <div class="field"><label for="current_is_carbapenem">Carbapenem active</label><select id="current_is_carbapenem"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+            </div>
+
+            <details class="advanced">
+              <summary>Advanced regimen, baseline and history fields</summary>
+              <div class="advanced-content">
+                <div class="mini-grid">
+                  <div class="field"><label>Anti-pseudomonal β-lactam</label><select id="current_is_anti_pseudomonal_beta_lactam"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Anaerobic add-on</label><select id="current_is_anaerobic_addon"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Atypical coverage</label><select id="current_is_atypical_coverage"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Aminoglycoside</label><select id="current_is_aminoglycoside"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Fluoroquinolone</label><select id="current_is_fluoroquinolone"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Polymyxin</label><select id="current_is_polymyxin"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Height</label><input id="height_cm" type="number" step="0.1" placeholder="cm"></div>
+                  <div class="field"><label>BMI</label><input id="bmi" type="number" step="0.1" placeholder="auto if height + weight"></div>
+                  <div class="field"><label>Charlson score</label><input id="charlson" type="number" step="1" placeholder="optional"></div>
+                  <div class="field"><label>Admission type</label><select id="admission_type"><option value="">Unknown</option></select></div>
+                  <div class="field"><label>Race / ethnicity</label><select id="race_ethnicity"><option value="">Unknown</option></select></div>
+                  <div class="field"><label>Hours since regimen change</label><input id="hours_since_last_regimen_change" type="number" step="1" placeholder="optional"></div>
+                  <div class="field"><label>Regimen changes since t0</label><input id="regimen_change_count_since_t0" type="number" step="1" min="0" placeholder="optional"></div>
+                  <div class="field"><label>Changed vs previous node</label><select id="regimen_changed_vs_previous_node"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Same-regimen streak</label><input id="same_regimen_streak_hours" type="number" step="1" placeholder="hours"></div>
+                </div>
+                <div class="mini-grid" style="margin-top:14px">
+                  <div class="field"><label>Chronic kidney disease</label><select id="chronic_kidney_disease"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Chronic liver disease</label><select id="chronic_liver_disease"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>COPD</label><select id="copd"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Diabetes</label><select id="diabetes"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Heart failure</label><select id="heart_failure"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Hypertension</label><select id="hypertension"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Immunosuppression</label><select id="immunosuppression"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Malignancy</label><select id="malignancy"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Regimen state available</label><select id="regimen_state_available"><option value="1">Yes</option><option value="0">No</option></select></div>
+                  <div class="field"><label>Regimen state uncertain</label><select id="regimen_state_uncertain"><option value="0">No</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Interval/admin discordance</label><select id="interval_actual_discordance_flag"><option value="0">No / not identified</option><option value="1">Yes</option></select></div>
+                  <div class="field"><label>Comparison available</label><select id="regimen_comparison_available"><option value="">Unknown</option><option value="0">No</option><option value="1">Yes</option></select></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top:20px">
+          <div class="panel-head"><span class="small">2 · Recent ICU measurements</span><h3>Longitudinal timeline CSV</h3><p>One row per measurement. Values after the selected decision time are ignored.</p></div>
+          <div class="panel-body">
+            <div id="upload-box" class="upload-box">
+              <div class="upload-icon">⇧</div>
+              <strong>Drop timeline CSV here or choose a file</strong>
+              <p>Required columns: <code>time_from_t0_hours, measurement, value</code></p>
+              <button id="choose-file" class="btn btn-secondary" type="button">Choose CSV</button>
+              <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+            </div>
+            <div id="upload-meta" class="upload-meta" hidden><span><strong id="file-name">—</strong><br><span id="file-count">—</span></span><button id="download-uploaded" class="btn btn-secondary" type="button" hidden>Download uploaded CSV</button></div>
+            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data/betaSTEER_timeline_template.csv" download>Download template</a><button id="demo-btn" class="btn btn-secondary" type="button">Load demo example</button></div>
+            <details class="measurement-list"><summary>Which measurements can I include?</summary>
+              <div class="measure-groups">
+                <div class="measure-group"><h5>Vitals & oxygenation</h5><p>Heart rate · systolic / diastolic blood pressure · mean arterial pressure · respiratory rate · SpO₂ · temperature · FiO₂ · PaO₂ · P/F ratio · S/F ratio · arterial pH</p></div>
+                <div class="measure-group"><h5>Laboratory measurements</h5><p>Lactate · creatinine · BUN · sodium · potassium · chloride · bicarbonate · calcium · ionized calcium · glucose · hemoglobin · hematocrit · platelets · WBC · neutrophils · lymphocytes · albumin · bilirubin · CRP · INR · PT · PTT</p></div>
+                <div class="measure-group"><h5>Clinical state & scores</h5><p>SOFA · SOFA2 · score completeness / lower bounds · SIRS · NEWS · GCS · urine output · ventilation · HFNC · NIV · tracheostomy · RRT · ECMO · sedation</p></div>
+                <div class="measure-group"><h5>Vasoactive support</h5><p>Vasopressor indicator · norepinephrine-equivalent dose · norepinephrine · epinephrine · dopamine · dobutamine · vasopressin infusion rates</p></div>
+              </div>
+            </details>
+            <p id="ignored-note" class="hint"></p>
+          </div>
+          <div class="action-bar">
+            <p id="validation" class="validation">Loading frozen runtime…</p>
+            <button id="run-btn" class="btn btn-primary wide" type="button" disabled>Get β-STEER recommendation</button>
+            <div id="runtime-status" class="runtime-status">Loading model assets…</div>
+          </div>
+        </section>
+      </div>
+
+      <aside id="recommendation" class="panel result-panel">
+        <div id="result-empty" class="result-empty"><div class="beta">β</div><h4>Your recommendation will appear here</h4><p>Complete the required fields, upload the timeline CSV and select Get β-STEER recommendation.</p></div>
+        <div id="result-content" class="result-content">
+          <div class="rec-hero">
+            <div class="rec-top"><div><div id="rec-code" class="rec-code">A0</div><div id="rec-action" class="rec-action">—</div><div id="rec-desc" class="rec-desc">—</div></div><span id="mode-badge" class="mode-badge">—</span></div>
+            <div id="set-row" class="set-row"></div>
+            <div class="rec-metrics"><div class="rec-metric"><span>Robust set</span><strong id="metric-robust">—</strong></div><div class="rec-metric"><span>V3 safe set</span><strong id="metric-safe">—</strong></div><div class="rec-metric"><span>Latent OOD</span><strong id="metric-ood">—</strong></div></div>
+          </div>
+          <div class="status-strip"><div class="status-card"><span>OOD distance / threshold</span><strong id="status-ood">—</strong></div><div class="status-card"><span>Observed dynamic state</span><strong id="status-observed">—</strong></div><div class="status-card"><span>Rollback advisory</span><strong id="status-advisory">—</strong></div></div>
+          <div class="result-section"><h4>Compare candidate actions</h4><div id="candidate-mini" class="candidate-mini"></div></div>
+          <div class="result-section"><details class="tech-details"><summary>Technical support details</summary><div class="tech-grid"><div class="tech-item"><span>OOD</span><strong id="tech-ood">—</strong></div><div class="tech-item"><span>Policy entropy</span><strong id="tech-entropy">—</strong></div><div class="tech-item"><span>Supported actions</span><strong id="tech-support">—</strong></div><div class="tech-item"><span>Q-overlap assist set</span><strong id="tech-assist">—</strong></div><div class="tech-item"><span>Robust set</span><strong id="tech-robust">—</strong></div><div class="tech-item"><span>Reason codes</span><strong id="tech-reasons">—</strong></div></div><div id="reason-list" class="reason-list"></div><div class="table-wrap"><table><thead><tr><th>Action</th><th>Meaning</th><th>Behavior μ</th><th>Backbone π</th><th>Support</th><th>Safe</th><th>Robust</th><th>Q SD</th><th>SOFA RD UCB</th><th>SOFA risk</th><th>Rollback risk</th><th>Advisory</th></tr></thead><tbody id="candidate-table-body"></tbody></table></div></details></div>
+          <div class="result-section"><button id="download-state" class="btn btn-secondary wide" disabled>Download result audit JSON</button></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="action-defs">
+  <div class="container"><div class="section-kicker">Action ontology</div><h2 class="section-title">What do A0–A5 and abstention mean?</h2><p class="section-copy">The hierarchy first considers Maintain, Reduce or Rescue; Reduce is then resolved to A1–A4 when supported.</p>
+    <div class="action-cards">
+      <article class="action-card"><div class="action-code">A0</div><h3>Continue current regimen</h3><p>Maintain the current antibacterial regimen.</p></article>
+      <article class="action-card"><div class="action-code">A1</div><h3>Remove companion coverage</h3><p>Remove companion or non-β-lactam coverage while retaining the β-lactam backbone.</p></article>
+      <article class="action-card"><div class="action-code">A2</div><h3>Narrow β-lactam spectrum</h3><p>Transition to a narrower β-lactam regimen.</p></article>
+      <article class="action-card"><div class="action-code">A3</div><h3>Discontinue β-lactam</h3><p>Stop β-lactam therapy while other antibacterials may remain.</p></article>
+      <article class="action-card"><div class="action-code">A4</div><h3>Discontinue all antibacterials</h3><p>Stop all systemic antibacterials represented by the study ontology.</p></article>
+      <article class="action-card"><div class="action-code">A5</div><h3>Rescue / escalation-or-other</h3><p>Escalate or otherwise rescue the regimen when de-escalation is not appropriate.</p></article>
+      <article class="action-card abstain"><div class="action-code">Ø</div><h3>Abstain / set-valued assist</h3><p>No single action is forced when physiologic safety, OOD, support or uncertainty checks do not permit it.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="disclaimer"><div class="container"><p><strong>Research use only.</strong> β-STEER is an observational research model and is not a substitute for clinician judgment, antimicrobial stewardship review or institutional protocols. Safety contrasts are model-based observational estimates, not causal treatment effects. The browser implementation uses the frozen full-development representation, recovered V1_1_1 critic, V1_2_2 support-constrained policy, V3 physiologic safety ensemble and V2 uncertainty thresholds. The 64-draw browser MC-dropout stream is reproducible but does not reproduce PyTorch CUDA random-number draws exactly; outputs near an uncertainty threshold should be reviewed rather than treated as exact deployment parity.</p></div></section>
+<footer class="footer"><div class="container footer-row"><span>β-STEER · sequential β-lactam treatment policy calculator</span><div class="footer-links"><a href="input-guide.html">Input guide</a><a href="data/betaSTEER_timeline_template.csv" download>CSV template</a><span title="Recovered full-development critic SHA256"><code id="model-hash">loading…</code></span></div></div></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
