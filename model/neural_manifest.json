@@ -1,0 +1,554 @@
+{
+  "format": "float32_le",
+  "tensors": {
+    "behavior.embeddings.0.weight": {
+      "offset_bytes": 0,
+      "length": 60,
+      "shape": [
+        10,
+        6
+      ]
+    },
+    "behavior.embeddings.1.weight": {
+      "offset_bytes": 240,
+      "length": 2040,
+      "shape": [
+        102,
+        20
+      ]
+    },
+    "behavior.embeddings.2.weight": {
+      "offset_bytes": 8400,
+      "length": 33936,
+      "shape": [
+        1414,
+        24
+      ]
+    },
+    "behavior.embeddings.3.weight": {
+      "offset_bytes": 144144,
+      "length": 420,
+      "shape": [
+        35,
+        12
+      ]
+    },
+    "behavior.embeddings.4.weight": {
+      "offset_bytes": 145824,
+      "length": 16,
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "behavior.input.0.weight": {
+      "offset_bytes": 145888,
+      "length": 197120,
+      "shape": [
+        256,
+        770
+      ]
+    },
+    "behavior.input.0.bias": {
+      "offset_bytes": 934368,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.input.1.weight": {
+      "offset_bytes": 935392,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.input.1.bias": {
+      "offset_bytes": 936416,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.net.0.weight": {
+      "offset_bytes": 937440,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "behavior.blocks.0.net.0.bias": {
+      "offset_bytes": 1199584,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.net.1.weight": {
+      "offset_bytes": 1200608,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.net.1.bias": {
+      "offset_bytes": 1201632,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.net.4.weight": {
+      "offset_bytes": 1202656,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "behavior.blocks.0.net.4.bias": {
+      "offset_bytes": 1464800,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.norm.weight": {
+      "offset_bytes": 1465824,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.0.norm.bias": {
+      "offset_bytes": 1466848,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.net.0.weight": {
+      "offset_bytes": 1467872,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "behavior.blocks.1.net.0.bias": {
+      "offset_bytes": 1730016,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.net.1.weight": {
+      "offset_bytes": 1731040,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.net.1.bias": {
+      "offset_bytes": 1732064,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.net.4.weight": {
+      "offset_bytes": 1733088,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "behavior.blocks.1.net.4.bias": {
+      "offset_bytes": 1995232,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.norm.weight": {
+      "offset_bytes": 1996256,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.blocks.1.norm.bias": {
+      "offset_bytes": 1997280,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "behavior.to_latent.0.weight": {
+      "offset_bytes": 1998304,
+      "length": 32768,
+      "shape": [
+        128,
+        256
+      ]
+    },
+    "behavior.to_latent.0.bias": {
+      "offset_bytes": 2129376,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "behavior.to_latent.1.weight": {
+      "offset_bytes": 2129888,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "behavior.to_latent.1.bias": {
+      "offset_bytes": 2130400,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "behavior.high_head.weight": {
+      "offset_bytes": 2130912,
+      "length": 384,
+      "shape": [
+        3,
+        128
+      ]
+    },
+    "behavior.high_head.bias": {
+      "offset_bytes": 2132448,
+      "length": 3,
+      "shape": [
+        3
+      ]
+    },
+    "behavior.reduce_head.weight": {
+      "offset_bytes": 2132460,
+      "length": 512,
+      "shape": [
+        4,
+        128
+      ]
+    },
+    "behavior.reduce_head.bias": {
+      "offset_bytes": 2134508,
+      "length": 4,
+      "shape": [
+        4
+      ]
+    },
+    "critic.encoder.embeddings.0.weight": {
+      "offset_bytes": 2134524,
+      "length": 60,
+      "shape": [
+        10,
+        6
+      ]
+    },
+    "critic.encoder.embeddings.1.weight": {
+      "offset_bytes": 2134764,
+      "length": 2040,
+      "shape": [
+        102,
+        20
+      ]
+    },
+    "critic.encoder.embeddings.2.weight": {
+      "offset_bytes": 2142924,
+      "length": 33936,
+      "shape": [
+        1414,
+        24
+      ]
+    },
+    "critic.encoder.embeddings.3.weight": {
+      "offset_bytes": 2278668,
+      "length": 420,
+      "shape": [
+        35,
+        12
+      ]
+    },
+    "critic.encoder.embeddings.4.weight": {
+      "offset_bytes": 2280348,
+      "length": 16,
+      "shape": [
+        4,
+        4
+      ]
+    },
+    "critic.encoder.input.0.weight": {
+      "offset_bytes": 2280412,
+      "length": 197120,
+      "shape": [
+        256,
+        770
+      ]
+    },
+    "critic.encoder.input.0.bias": {
+      "offset_bytes": 3068892,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.input.1.weight": {
+      "offset_bytes": 3069916,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.input.1.bias": {
+      "offset_bytes": 3070940,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.0.weight": {
+      "offset_bytes": 3071964,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.0.bias": {
+      "offset_bytes": 3334108,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.1.weight": {
+      "offset_bytes": 3335132,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.1.bias": {
+      "offset_bytes": 3336156,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.4.weight": {
+      "offset_bytes": 3337180,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.net.4.bias": {
+      "offset_bytes": 3599324,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.norm.weight": {
+      "offset_bytes": 3600348,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.0.norm.bias": {
+      "offset_bytes": 3601372,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.0.weight": {
+      "offset_bytes": 3602396,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.0.bias": {
+      "offset_bytes": 3864540,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.1.weight": {
+      "offset_bytes": 3865564,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.1.bias": {
+      "offset_bytes": 3866588,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.4.weight": {
+      "offset_bytes": 3867612,
+      "length": 65536,
+      "shape": [
+        256,
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.net.4.bias": {
+      "offset_bytes": 4129756,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.norm.weight": {
+      "offset_bytes": 4130780,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.blocks.1.norm.bias": {
+      "offset_bytes": 4131804,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.encoder.to_latent.0.weight": {
+      "offset_bytes": 4132828,
+      "length": 32768,
+      "shape": [
+        128,
+        256
+      ]
+    },
+    "critic.encoder.to_latent.0.bias": {
+      "offset_bytes": 4263900,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "critic.encoder.to_latent.1.weight": {
+      "offset_bytes": 4264412,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "critic.encoder.to_latent.1.bias": {
+      "offset_bytes": 4264924,
+      "length": 128,
+      "shape": [
+        128
+      ]
+    },
+    "critic.q_high.0.weight": {
+      "offset_bytes": 4265436,
+      "length": 32768,
+      "shape": [
+        256,
+        128
+      ]
+    },
+    "critic.q_high.0.bias": {
+      "offset_bytes": 4396508,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_high.1.weight": {
+      "offset_bytes": 4397532,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_high.1.bias": {
+      "offset_bytes": 4398556,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_high.4.weight": {
+      "offset_bytes": 4399580,
+      "length": 768,
+      "shape": [
+        3,
+        256
+      ]
+    },
+    "critic.q_high.4.bias": {
+      "offset_bytes": 4402652,
+      "length": 3,
+      "shape": [
+        3
+      ]
+    },
+    "critic.q_low.0.weight": {
+      "offset_bytes": 4402664,
+      "length": 32768,
+      "shape": [
+        256,
+        128
+      ]
+    },
+    "critic.q_low.0.bias": {
+      "offset_bytes": 4533736,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_low.1.weight": {
+      "offset_bytes": 4534760,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_low.1.bias": {
+      "offset_bytes": 4535784,
+      "length": 256,
+      "shape": [
+        256
+      ]
+    },
+    "critic.q_low.4.weight": {
+      "offset_bytes": 4536808,
+      "length": 1024,
+      "shape": [
+        4,
+        256
+      ]
+    },
+    "critic.q_low.4.bias": {
+      "offset_bytes": 4540904,
+      "length": 4,
+      "shape": [
+        4
+      ]
+    }
+  },
+  "model_sha256": "5bee12d20fdcf4af43de39cc002bcb80bea228793b172a622f252582a8687021",
+  "step04_1_sha256": "2c4a6bdb1b07b8fe9d5f841a05ad26c03b52ba0c8d8c08476c0c0c15bf35ea3b",
+  "total_bytes": 4540920
+}

@@ -1,0 +1,36 @@
+{
+  "ensemble_ucb_rule": "mean pairwise risk difference + 1.645 * between-member SD",
+  "member_count": 5,
+  "overlap_weighting": true,
+  "pairwise_action_prob_min": 0.01,
+  "pairwise_propensity_definition": "mu(Ak)/(mu(Maintain)+mu(Ak))",
+  "pairwise_propensity_max": 0.95,
+  "pairwise_propensity_min": 0.05,
+  "pairwise_reduce_actions": [
+    "Reduce_A1",
+    "Reduce_A2",
+    "Reduce_A3",
+    "Reduce_A4"
+  ],
+  "primary_hard_safety_endpoint": "sofa_worsening_next24h_ge2",
+  "primary_margin": 0.03,
+  "purpose": "V3 objective SOFA physiologic safety inference plus secondary rollback diagnostics on locked20/external cohorts where the required endpoint is structurally available; not unbiased development evaluation.",
+  "representation": "frozen://beta_steer/outputs/Step_04_1/models/full_miiv_development",
+  "rescue72_enters_hard_gate": false,
+  "risk_budget_family": [
+    0.025,
+    0.03,
+    0.05
+  ],
+  "safety_endpoints": {
+    "rescue72": "rescue_within_72h",
+    "sofa24": "sofa_worsening_next24h_ge2"
+  },
+  "script_version": "STEP_04_4_BETASTEER_V3_OBJECTIVE_PHYSIOLOGIC_SAFETY_SHARED_CALIBRATION_20260818",
+  "secondary_rollback_endpoint": "rescue_within_72h",
+  "shared_action_conditioned_model": true,
+  "shared_pairwise_calibration": true,
+  "target_action_rate_tuning": false,
+  "treatment_by_latent_interactions": false,
+  "uniform_28d_mortality_constraint": false
+}

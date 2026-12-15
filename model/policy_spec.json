@@ -1,0 +1,21 @@
+{
+  "critic_dropout": 0.1,
+  "critic_epochs": 3,
+  "critic_hidden_dim": 256,
+  "critic_retrained_in_v1_2": false,
+  "locked_or_external_used": false,
+  "max_log_ratio": 3.0,
+  "policy_formula": "mu_supported * exp(clipped frozen-Q advantage / temperature)",
+  "script_version": "STEP_04_3_BETASTEER_V1_2_2_SUPPORT_CONSTRAINED_KL_POLICY_IMPROVEMENT_NUMERICAL_QA_CORRECTIVE_20260818",
+  "source_step04_1_behavior_model": "frozen://beta_steer/outputs/Step_04_1/models/full_miiv_development",
+  "source_step04_3_frozen_critic": "frozen://beta_steer/outputs/Step_04_3/models/full_development",
+  "support_contract": {
+    "high_absolute": 0.01,
+    "high_relative": 0.05,
+    "joint_absolute": 0.01,
+    "low_relative": 0.1
+  },
+  "target_action_rate_used_for_tuning": false,
+  "temperature_high": 3.0,
+  "temperature_low": 3.0
+}

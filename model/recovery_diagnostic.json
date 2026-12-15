@@ -1,0 +1,64 @@
+{
+  "candidate_init_seed": 5345,
+  "canonical_step04_3_modified": false,
+  "data_contract": {
+    "actor_supervision_rows": 48207,
+    "development_patients": 12208,
+    "development_rows": 55440,
+    "reward_valid_rows": 47399,
+    "split_md5": "0a8baf06876e03127ed451190186c080",
+    "state_features": 357
+  },
+  "epochs": 3,
+  "full_epoch_rule": "exact median of outer selected epochs",
+  "hashes": {
+    "candidate_model_state_sha256": "5bee12d20fdcf4af43de39cc002bcb80bea228793b172a622f252582a8687021",
+    "retained_source_sha256": "92bb8a86fb4f06bf7e5b5c8d3e03631936942ac11776a33a9a427693c6b392c9",
+    "step04_1_full_model_state_sha256": "2c4a6bdb1b07b8fe9d5f841a05ad26c03b52ba0c8d8c08476c0c0c15bf35ea3b"
+  },
+  "historical_outer_selected_epochs": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "historical_train_seed": 99045,
+  "limitation": "No original V1_1_1 full-development model hash or row-level full-development Q gold standard survives. Matching 18 historical training metrics plus the preserved V1_2_2 full policy summary is strong functional validation, not proof of bitwise identity.",
+  "old_v1_full_metadata": {
+    "epochs": 30,
+    "fit_partition": "miiv_development_full_only",
+    "formal_safety_constraints_applied": false,
+    "formal_uncertainty_abstention_applied": false,
+    "frozen_master_seed": 42,
+    "gamma": 1.0,
+    "locked_or_external_used": false,
+    "reward_basis": "primary_masi",
+    "role": "post-selection hierarchical beta-STEER candidate; not unbiased development evaluation",
+    "script_version": "STEP_04_3_BETASTEER_HIERARCHICAL_SUPPORT_AWARE_CONSERVATIVE_POLICY_V1_REPRODUCIBLE_20260818",
+    "seed": 99045,
+    "source_step04_1_model": "frozen://beta_steer/outputs/Step_04_1/models/full_miiv_development"
+  },
+  "preserved_v1_2_2_full_policy_summary": {
+    "all_within_tolerance": true,
+    "max_abs_diff": 7.979727989493313e-17,
+    "metrics_compared": 28,
+    "metrics_within_tolerance": 28,
+    "reference_exists": true,
+    "tolerance": 1e-12
+  },
+  "purpose": "RECOVERY_ONLY",
+  "runtime_recommendation": "Strong recovery candidate. Proceed to runtime-parity audit. Do not claim bitwise identity to the missing original .pt because no original model hash or full row-level Q gold standard survives.",
+  "source_paths": {
+    "old_v1_full_metadata_if_present": "frozen://beta_steer/outputs/_archive/Step_04_3_20260818_112902/models/full_development/training_metadata.json",
+    "preserved_v1_2_2_full_summary": "frozen://beta_steer/outputs/Step_04_3_V1_2_2/full_development/01_full_development_policy_summary.csv",
+    "retained_step04_3_source": "frozen://beta_steer/Step_04/Step_04_3_betaSTEER_V1_2_2_support_constrained_KL_policy_improvement_NUMERICAL_QA_CORRECTIVE_STANDALONE.py",
+    "step04_1_full_model_dir": "frozen://beta_steer/outputs/Step_04_1/models/full_miiv_development"
+  },
+  "status": "FULL_DEVELOPMENT_RECOVERY_STRONGLY_VALIDATED_TRAINING_AND_POLICY_SUMMARY",
+  "training_fingerprint": {
+    "matches_at_5dp": 18,
+    "max_abs_diff": 4.833392077685517e-06,
+    "metrics_total": 18
+  }
+}
