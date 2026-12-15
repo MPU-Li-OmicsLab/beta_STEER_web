@@ -58,7 +58,7 @@ Optional fields can remain unknown when information is unavailable.
 
 Download the CSV template from the web application:
 
-[Download Timeline CSV Template](https://github.com/MPU-Li-OmicsLab/beta_STEER_web/data/betaSTEER_timeline_template.csv)
+[Download Timeline CSV Template](https://github.com/MPU-Li-OmicsLab/beta_STEER_web/blob/main/data/betaSTEER_timeline_template.csv)
 
 The CSV must contain exactly three columns:
 
